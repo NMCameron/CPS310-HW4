@@ -1,5 +1,5 @@
 import pytest
-from tasktrack import remove_task_by_number, load_tasks, save_tasks
+from tasktrack import remove_task_by_number, load_tasks, save_tasks, view_tasks
 
 
 @pytest.fixture
@@ -133,3 +133,24 @@ def test_save_and_load_round_trip(tmp_path):
 
     # Assert
     assert result == tasks
+
+def test_view_tasks(sample_tasks):
+    # Arrange
+    expected_tasks = ["Study", "Exercise", "Shop"]
+
+    # Act
+    view_tasks(sample_tasks)
+
+    # Assert
+    assert sample_tasks == expected_tasks
+
+def test_view_empty_tasks():
+    # Arrange
+    tasks = []
+
+    # Act
+    result = view_tasks(tasks)
+
+    # Assert
+    assert result is None
+    assert tasks == []
